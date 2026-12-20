@@ -25,8 +25,8 @@ export function Layout() {
         <div className="flex items-center gap-2.5 px-5 py-5">
           <img src="/favicon.svg" alt="" className="h-8 w-8" />
           <div>
-            <div className="text-sm font-semibold text-white">Northbridge AP</div>
-            <div className="text-xs text-slate-400">Invoice processing</div>
+            <div className="text-sm font-semibold text-white">InvoiceGuard</div>
+            <div className="text-xs text-slate-400">Northbridge Manufacturing AP</div>
           </div>
         </div>
         <nav className="flex-1 space-y-0.5 px-3">
@@ -58,7 +58,7 @@ export function Layout() {
           </div>
         )}
         <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
-          <span className="font-semibold">Northbridge AP</span>
+          <span className="font-semibold">InvoiceGuard</span>
           <select className="input w-auto" value="" onChange={(e) => navigate(e.target.value)}>
             <option value="">Menu</option>
             {NAV.map((n) => <option key={n.to} value={n.to}>{n.label}</option>)}

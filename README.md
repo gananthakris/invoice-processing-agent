@@ -1,4 +1,4 @@
-# Northbridge AP: Intelligent Invoice Processing Agent
+# InvoiceGuard: an invoice review agent
 
 An accounts payable tool that reads vendor invoices, checks them to the cent, catches
 duplicates, verifies vendors and purchase orders in the ERP, and sends every exception

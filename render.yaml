@@ -1,7 +1,7 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
 services:
   - type: web
-    name: northbridge-ap-invoice-agent
+    name: invoiceguard
     runtime: docker
     plan: free
     healthCheckPath: /healthz
