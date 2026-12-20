@@ -1,0 +1,19 @@
+INVOICE
+
+Vendor: Northwind Logistics
+Vendor Address: 88 Harbor Rd, Buffalo, NY 14203
+Bill To: Northbridge Manufacturing
+Invoice Number: NW-77812
+Invoice Date: 2026-11-18
+Due Date: 2026-12-18
+PO Number: PO-4501
+Currency: USD
+
+Description | Qty | Unit Price | Amount
+LTL freight, Albany to Buffalo | 3 | 1,250.00 | 3,750.00
+Fuel surcharge | 3 | 120.00 | 360.00
+Liftgate delivery | 3 | 75.00 | 225.00
+
+Subtotal: 4,335.00
+Tax (0%): 0.00
+Total: 4,335.00

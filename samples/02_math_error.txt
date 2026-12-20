@@ -1,0 +1,18 @@
+INVOICE
+
+Vendor: Acme Office Supplies Inc.
+Vendor Address: 120 Market St, Albany, NY 12207
+Bill To: Northbridge Manufacturing
+Invoice Number: INV-2026-0157
+Invoice Date: 2026-11-10
+Due Date: 2026-12-10
+PO Number: PO-4500
+Currency: USD
+
+Description | Qty | Unit Price | Amount
+Heavy-duty stapler | 10 | 18.75 | 187.50
+Binder clips, box of 50 | 20 | 4.20 | 94.00
+
+Subtotal: 281.50
+Tax (8%): 22.52
+Total: 304.02

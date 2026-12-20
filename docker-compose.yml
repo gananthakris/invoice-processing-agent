@@ -1,0 +1,14 @@
+services:
+  invoice-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Leave unset to run in rules-only mode with no API costs.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      INVOICE_AGENT_MODE: ${INVOICE_AGENT_MODE:-auto}
+    volumes:
+      - invoice-data:/app/var
+
+volumes:
+  invoice-data:

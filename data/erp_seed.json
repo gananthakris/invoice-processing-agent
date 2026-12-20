@@ -1,0 +1,13 @@
+{
+  "vendors": [
+    {"vendor_id": "V-1001", "name": "Acme Office Supplies Inc.", "status": "active", "payment_terms": "Net 30"},
+    {"vendor_id": "V-1002", "name": "Northwind Logistics", "status": "active", "payment_terms": "Net 30"},
+    {"vendor_id": "V-1003", "name": "Globex Consulting Group", "status": "blocked", "payment_terms": "Net 15",
+     "block_reason": "W-9 expired, awaiting updated tax form"}
+  ],
+  "purchase_orders": [
+    {"po_number": "PO-4500", "vendor_id": "V-1001", "status": "open", "amount": "2500.00", "invoiced_to_date": "0.00"},
+    {"po_number": "PO-4501", "vendor_id": "V-1002", "status": "open", "amount": "12000.00", "invoiced_to_date": "9000.00"},
+    {"po_number": "PO-4400", "vendor_id": "V-1001", "status": "closed", "amount": "800.00", "invoiced_to_date": "800.00"}
+  ]
+}
