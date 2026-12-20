@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 from .erp import ErpClient
 from .extract import ExtractionError
 from .llm import llm_available
-from .models import ProcessingResult
+from .models import OPEN_STATUSES, ProcessingResult, User
 from .pipeline import process_document
-from .store import DEFAULT_DB, Store
+from .store import DEFAULT_DB, Store, WorkflowError
 
 ICON = {"auto_approved": "APPROVED", "needs_review": "REVIEW  "}
 
@@ -35,7 +36,7 @@ def _print(r: ProcessingResult, verbose: bool) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="invoice-agent", description=__doc__)
-    p.add_argument("--db", default=DEFAULT_DB, help="SQLite path (default: %(default)s)")
+    p.add_argument("--db", default=os.environ.get("INVOICE_DB", DEFAULT_DB), help="SQLite path (default: %(default)s)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     proc = sub.add_parser("process", help="Process invoice files (.txt or .pdf)")
@@ -47,20 +48,24 @@ def main(argv: list[str] | None = None) -> int:
 
     rev = sub.add_parser("review", help="Approve or reject a queued invoice")
     rev.add_argument("invoice_id", type=int)
-    rev.add_argument("action", choices=["approve", "reject"])
-    rev.add_argument("--reviewer", required=True)
+    rev.add_argument("action", choices=["approve", "reject", "request_correction"])
+    rev.add_argument("--reviewer", required=True, help="Your name, recorded in the audit log")
+    rev.add_argument("--role", choices=["clerk", "manager"], default="manager")
     rev.add_argument("--note", default="")
 
     srv = sub.add_parser("serve", help="Start the API and web UI")
     srv.add_argument("--host", default="127.0.0.1")
     srv.add_argument("--port", type=int, default=8000)
 
+    sub.add_parser("seed", help="Reset the database to the demo data set")
+
     args = p.parse_args(argv)
 
     if args.cmd == "serve":
         import uvicorn
 
-        uvicorn.run("invoice_agent.api:app", host=args.host, port=args.port)
+        os.environ["INVOICE_DB"] = args.db
+        uvicorn.run("invoice_agent.api:app_factory", factory=True, host=args.host, port=args.port)
         return 0
 
     store = Store(args.db)
@@ -77,21 +82,28 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[ERROR   ] {f.name}: {e}\n", file=sys.stderr)
         return 0
 
+    if args.cmd == "seed":
+        from .seed import seed
+
+        print(f"Seeded {seed(store)} demo invoices into {args.db}")
+        return 0
+
     if args.cmd == "queue":
-        pending = store.list("pending")
+        pending = store.list(OPEN_STATUSES)
         for r in pending:
-            print(f"#{r.id} {r.invoice.vendor_name} {r.invoice.invoice_number} {r.invoice.total}: "
+            print(f"#{r.id} [{r.status}] {r.invoice.vendor_name} {r.invoice.invoice_number} {r.invoice.total}: "
                   f"{r.decision.summary}")
         print(f"{len(pending)} invoice(s) waiting for review")
         return 0
 
     if args.cmd == "review":
         try:
-            r = store.review(args.invoice_id, args.action, args.reviewer, args.note)
-        except (KeyError, ValueError) as e:
+            user = User(username=args.reviewer, name=args.reviewer, role=args.role)
+            r = store.review(args.invoice_id, args.action, user, args.note)
+        except (KeyError, WorkflowError) as e:
             print(f"Error: {e}", file=sys.stderr)
             return 1
-        print(f"#{r.id} {r.review_status} by {args.reviewer}")
+        print(f"#{r.id} {r.status.replace('_', ' ')} by {args.reviewer}")
         return 0
     return 1
 

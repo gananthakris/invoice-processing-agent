@@ -1,0 +1,21 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: northbridge-ap-invoice-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false            # entered in the Render dashboard; leave blank for rules-only mode
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: HTTPS_ONLY
+        value: "1"
+      - key: DEMO_MODE
+        value: "1"
+      - key: LLM_DAILY_LIMIT  # caps Claude-reviewed uploads per day to protect the API budget
+        value: "50"
+      - key: UPLOADS_PER_HOUR
+        value: "30"

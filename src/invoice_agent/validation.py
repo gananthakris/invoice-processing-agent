@@ -7,15 +7,12 @@ from decimal import Decimal
 
 from .models import CENT, Check, Invoice
 
-TOLERANCE = CENT  # one cent of rounding slack
-
-
-def _close(a: Decimal, b: Decimal) -> bool:
-    return abs(a - b) <= TOLERANCE
-
-
-def validate_invoice(inv: Invoice, today: date | None = None) -> list[Check]:
+def validate_invoice(inv: Invoice, today: date | None = None, tolerance: Decimal = CENT) -> list[Check]:
     today = today or date.today()
+
+    def _close(a: Decimal, b: Decimal) -> bool:
+        return abs(a - b) <= tolerance
+
     checks: list[Check] = []
 
     bad_lines = [
@@ -47,7 +44,7 @@ def validate_invoice(inv: Invoice, today: date | None = None) -> list[Check]:
             Check(
                 name="tax",
                 passed=_close(expected_tax, inv.tax),
-                detail=f"{inv.tax_rate * 100:g}% of {inv.subtotal} is {expected_tax}, invoice says {inv.tax}.",
+                detail=f"{(inv.tax_rate * 100).normalize():f}% of {inv.subtotal} is {expected_tax}, invoice says {inv.tax}.",
             )
         )
 

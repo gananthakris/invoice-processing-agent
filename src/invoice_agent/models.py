@@ -127,6 +127,17 @@ class TraceStep(BaseModel):
     output: str
 
 
+ReviewStatus = Literal[
+    "auto_approved",  # passed every check, under the auto-approval limit
+    "pending_review",  # waiting for an AP clerk or manager
+    "pending_manager",  # clerk approved, amount needs a manager's sign-off
+    "approved",
+    "rejected",
+    "correction_requested",  # sent back to the vendor
+]
+OPEN_STATUSES = ("pending_review", "pending_manager")
+
+
 class ProcessingResult(BaseModel):
     id: int | None = None
     source: str
@@ -136,5 +147,27 @@ class ProcessingResult(BaseModel):
     checks: list[Check]
     decision: Decision
     agent_trace: list[TraceStep] = []
-    review_status: Literal["approved", "rejected", "pending", "auto_approved"] = "pending"
-    created_at: datetime | None = None
+    status: ReviewStatus = "pending_review"
+    received_at: datetime | None = None
+
+
+# --- Settings and users ------------------------------------------------------
+
+
+class AppSettings(BaseModel):
+    """Business rules the AP team can change without a code release."""
+
+    auto_approve_limit: Decimal = Field(Decimal("10000"), ge=0, description="Clean invoices at or below this are paid without review")
+    clerk_approval_limit: Decimal = Field(Decimal("10000"), ge=0, description="Clerks can approve up to this; above needs a manager")
+    po_required_above: Decimal = Field(Decimal("1000"), ge=0, description="Invoices above this must reference a PO")
+    duplicate_window_days: int = Field(7, ge=0, le=90, description="Same vendor and amount within this many days is a possible duplicate")
+    amount_tolerance: Decimal = Field(Decimal("0.01"), ge=0, le=5, description="Rounding slack for math checks")
+
+
+Role = Literal["clerk", "manager"]
+
+
+class User(BaseModel):
+    username: str
+    name: str
+    role: Role

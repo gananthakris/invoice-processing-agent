@@ -2,15 +2,20 @@
 
 Two extractors share one output schema:
 - LLM: Claude structured outputs. Handles PDFs and messy layouts.
-- Rules: a deterministic parser for the labeled text format in samples/,
-  so the project runs end to end with no API credentials.
+- Rules: no API calls. Bundled sample PDFs use their ground-truth fields
+  (samples/pdf/fixtures.json, matched by file hash); other files go through
+  a parser for simple labeled text invoices.
 """
 
 from __future__ import annotations
 
 import base64
+import hashlib
 import io
+import json
 import re
+from functools import cache
+from pathlib import Path
 
 from .llm import FALLBACK_BETA, MODEL, client
 from .models import ExtractedInvoice, ExtractedLineItem
@@ -119,8 +124,33 @@ def extract_with_rules(text: str) -> ExtractedInvoice:
         ) from e
 
 
+SAMPLES = Path(__file__).resolve().parents[2] / "samples"
+
+
+@cache
+def _fixtures_by_hash() -> dict[str, dict]:
+    found = {}
+    for path in (SAMPLES / "pdf" / "fixtures.json", SAMPLES / "try" / "fixtures.json"):
+        if path.exists():
+            found |= {f["sha256"]: f["extracted"] for f in json.loads(path.read_text()).values()}
+    return found
+
+
+def known_sample(data: bytes) -> ExtractedInvoice | None:
+    found = _fixtures_by_hash().get(hashlib.sha256(data).hexdigest())
+    return ExtractedInvoice.model_validate(found) if found else None
+
+
 def extract(data: bytes, filename: str, use_llm: bool) -> ExtractedInvoice:
     if use_llm:
         return extract_with_llm(data, filename)
-    text = pdf_to_text(data) if filename.lower().endswith(".pdf") else data.decode("utf-8")
+    if sample := known_sample(data):
+        return sample
+    if filename.lower().endswith(".pdf"):
+        text = pdf_to_text(data)
+    else:
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError as e:
+            raise ExtractionError("Unsupported file. Upload a PDF or a text invoice.") from e
     return extract_with_rules(text)

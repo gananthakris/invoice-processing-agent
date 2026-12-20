@@ -5,3 +5,5 @@ __pycache__/
 data/*.db
 .env
 .DS_Store
+frontend/node_modules/
+src/invoice_agent/web/

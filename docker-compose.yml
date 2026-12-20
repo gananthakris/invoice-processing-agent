@@ -4,9 +4,11 @@ services:
     ports:
       - "8000:8000"
     environment:
-      # Leave unset to run in rules-only mode with no API costs.
+      # Leave ANTHROPIC_API_KEY unset to run without AI (rules engine only, no API cost).
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       INVOICE_AGENT_MODE: ${INVOICE_AGENT_MODE:-auto}
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-local-only}
+      LLM_DAILY_LIMIT: ${LLM_DAILY_LIMIT:-50}
     volumes:
       - invoice-data:/app/var
 

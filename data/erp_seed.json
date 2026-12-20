@@ -1,13 +1,23 @@
 {
+  "company": "Northbridge Manufacturing",
   "vendors": [
-    {"vendor_id": "V-1001", "name": "Acme Office Supplies Inc.", "status": "active", "payment_terms": "Net 30"},
-    {"vendor_id": "V-1002", "name": "Northwind Logistics", "status": "active", "payment_terms": "Net 30"},
-    {"vendor_id": "V-1003", "name": "Globex Consulting Group", "status": "blocked", "payment_terms": "Net 15",
-     "block_reason": "W-9 expired, awaiting updated tax form"}
+    {"vendor_id": "V-1001", "name": "Acme Office Supplies Inc.", "status": "active", "payment_terms": "Net 30", "category": "Office supplies"},
+    {"vendor_id": "V-1002", "name": "Northwind Logistics", "status": "active", "payment_terms": "Net 30", "category": "Freight"},
+    {"vendor_id": "V-1003", "name": "Globex Consulting Group", "status": "blocked", "payment_terms": "Net 15", "category": "Professional services",
+     "block_reason": "W-9 expired, awaiting updated tax form"},
+    {"vendor_id": "V-1004", "name": "Summit Industrial Parts Co.", "status": "active", "payment_terms": "Net 45", "category": "MRO parts"},
+    {"vendor_id": "V-1005", "name": "Bluewater Facilities Services", "status": "active", "payment_terms": "Net 30", "category": "Facilities"},
+    {"vendor_id": "V-1006", "name": "Keystone Packaging LLC", "status": "active", "payment_terms": "Net 30", "category": "Packaging"},
+    {"vendor_id": "V-1007", "name": "Redline Electrical Contractors", "status": "active", "payment_terms": "Net 30", "category": "Contractors"}
   ],
   "purchase_orders": [
-    {"po_number": "PO-4500", "vendor_id": "V-1001", "status": "open", "amount": "2500.00", "invoiced_to_date": "0.00"},
-    {"po_number": "PO-4501", "vendor_id": "V-1002", "status": "open", "amount": "12000.00", "invoiced_to_date": "9000.00"},
-    {"po_number": "PO-4400", "vendor_id": "V-1001", "status": "closed", "amount": "800.00", "invoiced_to_date": "800.00"}
+    {"po_number": "PO-4400", "vendor_id": "V-1001", "status": "closed", "amount": "800.00", "invoiced_to_date": "800.00", "description": "Breakroom supplies, Q3"},
+    {"po_number": "PO-4500", "vendor_id": "V-1001", "status": "open", "amount": "2500.00", "invoiced_to_date": "0.00", "description": "Office supplies, Q4"},
+    {"po_number": "PO-4501", "vendor_id": "V-1002", "status": "open", "amount": "12000.00", "invoiced_to_date": "9000.00", "description": "Outbound freight, Buffalo DC"},
+    {"po_number": "PO-4502", "vendor_id": "V-1004", "status": "open", "amount": "40000.00", "invoiced_to_date": "12000.00", "description": "Line 2 maintenance parts"},
+    {"po_number": "PO-4503", "vendor_id": "V-1005", "status": "open", "amount": "18000.00", "invoiced_to_date": "6000.00", "description": "Janitorial contract FY26"},
+    {"po_number": "PO-4504", "vendor_id": "V-1006", "status": "open", "amount": "15000.00", "invoiced_to_date": "2000.00", "description": "Shipping materials"},
+    {"po_number": "PO-4505", "vendor_id": "V-1007", "status": "open", "amount": "30000.00", "invoiced_to_date": "0.00", "description": "Bay 3 electrical upgrade"},
+    {"po_number": "PO-4506", "vendor_id": "V-1002", "status": "open", "amount": "8000.00", "invoiced_to_date": "0.00", "description": "Outbound freight, Albany DC"}
   ]
 }

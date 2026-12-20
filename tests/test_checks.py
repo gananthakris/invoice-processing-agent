@@ -6,43 +6,45 @@ from invoice_agent.erp import erp_checks
 from invoice_agent.extract import extract_with_rules
 from invoice_agent.models import Invoice
 from invoice_agent.validation import validate_invoice
-
-
-def load(sample, name) -> Invoice:
-    return Invoice.from_extracted(extract_with_rules(sample(name).decode()))
+from conftest import SAMPLES
 
 
 def failed(checks):
     return {c.name for c in checks if not c.passed}
 
 
-def test_rules_extractor_reads_every_field(sample):
-    inv = load(sample, "01_clean.txt")
-    assert inv.vendor_name == "Acme Office Supplies Inc."
-    assert inv.invoice_number == "INV-2026-0142"
-    assert inv.po_number == "PO-4500"
-    assert len(inv.line_items) == 3
-    assert inv.tax_rate == Decimal("0.08")
-    assert inv.total == Decimal("1425.60")
+def test_text_extractor_reads_every_field():
+    inv = Invoice.from_extracted(extract_with_rules((SAMPLES / "text" / "example_invoice.txt").read_text()))
+    assert (inv.vendor_name, inv.invoice_number, inv.po_number) == ("Acme Office Supplies Inc.", "INV-2026-0142", "PO-4500")
+    assert len(inv.line_items) == 3 and inv.tax_rate == Decimal("0.08") and inv.total == Decimal("1425.60")
 
 
-def test_clean_invoice_passes_math(sample):
-    assert failed(validate_invoice(load(sample, "01_clean.txt"))) == set()
+def test_clean_invoice_passes_math(invoice):
+    assert failed(validate_invoice(invoice("01_acme_clean"))) == set()
 
 
-def test_line_math_error_is_caught(sample):
-    checks = validate_invoice(load(sample, "02_math_error.txt"))
+def test_line_math_error(invoice):
+    checks = validate_invoice(invoice("05_acme_math_error"))
     assert failed(checks) == {"line_item_math"}
-    assert "4.20 = 84.00, invoice says 94.00" in next(c.detail for c in checks if c.name == "line_item_math")
+    assert "20 x 4.20 = 84.00, invoice says 94.00" in next(c.detail for c in checks if c.name == "line_item_math")
 
 
-def test_tax_and_total_errors_are_caught(sample):
-    inv = load(sample, "01_clean.txt").model_copy(update={"tax": Decimal("110.00"), "total": Decimal("1500.00")})
-    assert failed(validate_invoice(inv)) == {"tax", "grand_total"}
+def test_tax_error(invoice):
+    assert failed(validate_invoice(invoice("13_summit_tax_error"))) == {"tax"}
 
 
-def test_future_date_and_due_before_invoice(sample):
-    inv = load(sample, "01_clean.txt")
+def test_grand_total_error(invoice):
+    assert failed(validate_invoice(invoice("20_bluewater_total_error"))) == {"grand_total"}
+
+
+def test_tolerance_is_configurable(invoice):
+    inv = invoice("01_acme_clean").model_copy(update={"total": Decimal("1425.65")})
+    assert "grand_total" in failed(validate_invoice(inv))
+    assert "grand_total" not in failed(validate_invoice(inv, tolerance=Decimal("0.10")))
+
+
+def test_dates(invoice):
+    inv = invoice("01_acme_clean")
     assert "dates" in failed(validate_invoice(inv, today=date(2026, 1, 1)))
     inv = inv.model_copy(update={"due_date": date(2026, 10, 1)})
     assert "dates" in failed(validate_invoice(inv, today=date(2026, 12, 31)))
@@ -55,54 +57,41 @@ def test_normalization():
 
 
 def _prior(inv, **kw):
-    base = dict(
-        id=1, vendor_key=vendor_key(inv.vendor_name), number_key=invoice_number_key(inv.invoice_number),
-        invoice_number=inv.invoice_number, invoice_date=inv.invoice_date, total=inv.total, review_status="approved",
-    )
+    base = dict(id=1, vendor_key=vendor_key(inv.vendor_name), number_key=invoice_number_key(inv.invoice_number),
+                invoice_number=inv.invoice_number, invoice_date=inv.invoice_date, total=inv.total, status="approved")
     return PriorInvoice(**{**base, **kw})
 
 
-def test_exact_duplicate(sample):
-    first, dup = load(sample, "01_clean.txt"), load(sample, "03_duplicate.txt")
-    [c] = check_duplicates(dup, [_prior(first)])
+def test_exact_duplicate_across_number_formats(invoice):
+    [c] = check_duplicates(invoice("09_acme_duplicate"), [_prior(invoice("01_acme_clean"))])
     assert not c.passed and c.severity == "error"
 
 
-def test_near_duplicate_is_a_warning(sample):
-    inv = load(sample, "01_clean.txt")
-    [c] = check_duplicates(inv, [_prior(inv, number_key="INV-9999")])
+def test_near_duplicate_is_a_warning_and_window_is_configurable(invoice):
+    first, second = invoice("06_keystone_boxes"), invoice("08_keystone_near_duplicate")
+    [c] = check_duplicates(second, [_prior(first)])
     assert not c.passed and c.severity == "warning"
-
-
-def test_rejected_invoices_do_not_count_as_duplicates(sample):
-    inv = load(sample, "01_clean.txt")
-    [c] = check_duplicates(inv, [_prior(inv, review_status="rejected")])
+    [c] = check_duplicates(second, [_prior(first)], window_days=2)
     assert c.passed
 
 
-def test_erp_clean(sample, erp):
-    checks, vendor_id = erp_checks(load(sample, "01_clean.txt"), erp)
+def test_rejected_invoices_do_not_count(invoice):
+    inv = invoice("01_acme_clean")
+    [c] = check_duplicates(inv, [_prior(inv, status="rejected")])
+    assert c.passed
+
+
+def test_erp(invoice, erp):
+    checks, vendor_id = erp_checks(invoice("01_acme_clean"), erp)
     assert failed(checks) == set() and vendor_id == "V-1001"
-
-
-def test_erp_unknown_vendor(sample, erp):
-    checks, vendor_id = erp_checks(load(sample, "04_unknown_vendor.txt"), erp)
-    assert failed(checks) == {"vendor_master"} and vendor_id is None
-
-
-def test_erp_po_over_balance(sample, erp):
-    checks, _ = erp_checks(load(sample, "05_po_over_budget.txt"), erp)
-    assert failed(checks) == {"purchase_order"}
-    assert "exceeds the 3000.00 left" in next(c.detail for c in checks if c.name == "purchase_order")
-
-
-def test_erp_blocked_vendor_and_missing_po(sample, erp):
-    checks, _ = erp_checks(load(sample, "06_blocked_vendor.txt"), erp)
-    assert failed(checks) == {"vendor_master", "purchase_order"}
-
-
-def test_erp_po_for_another_vendor_and_closed(sample, erp):
-    inv = load(sample, "05_po_over_budget.txt").model_copy(update={"po_number": "PO-4400"})
-    checks, _ = erp_checks(inv, erp)
-    detail = next(c.detail for c in checks if c.name == "purchase_order")
+    assert failed(erp_checks(invoice("07_initech_unknown_vendor"), erp)[0]) == {"vendor_master"}
+    assert failed(erp_checks(invoice("10_northwind_po_overrun"), erp)[0]) == {"purchase_order"}
+    assert failed(erp_checks(invoice("11_globex_blocked_vendor"), erp)[0]) == {"vendor_master", "purchase_order"}
+    assert failed(erp_checks(invoice("15_summit_missing_po"), erp)[0]) == {"purchase_order"}
+    detail = next(c.detail for c in erp_checks(invoice("19_keystone_wrong_po"), erp)[0] if c.name == "purchase_order")
     assert "belongs to vendor V-1001" in detail and "closed" in detail
+
+
+def test_po_threshold_is_configurable(invoice, erp):
+    inv = invoice("15_summit_missing_po")  # 1,771.20 with no PO
+    assert "purchase_order" not in failed(erp_checks(inv, erp, po_required_above=Decimal("2000"))[0])

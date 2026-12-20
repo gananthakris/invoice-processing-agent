@@ -117,13 +117,16 @@ class AgentTools:
         raise ValueError(f"Unknown tool {name}")
 
 
-def run_review_agent(invoice: Invoice, tools: AgentTools) -> tuple[Decision | None, list[TraceStep]]:
+def run_review_agent(
+    invoice: Invoice, tools: AgentTools, policy: str = ""
+) -> tuple[Decision | None, list[TraceStep]]:
     """Returns (decision, trace). decision is None if the agent did not finish."""
     trace: list[TraceStep] = []
     messages: list[dict] = [
         {
             "role": "user",
-            "content": "Review this invoice and route it.\n\n" + invoice.model_dump_json(indent=2),
+            "content": f"Review this invoice and route it.\n\nCurrent AP policy: {policy}\n\n"
+            + invoice.model_dump_json(indent=2),
         }
     ]
     nudged = False

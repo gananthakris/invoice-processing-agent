@@ -1,0 +1,644 @@
+{
+  "01_acme_clean.pdf": {
+    "sha256": "f17cda1d43c36357236fe77a2755ceec5ec9ad5c56e9e9e2c573520bec4b6bc0",
+    "received": "2026-11-03",
+    "extracted": {
+      "vendor_name": "Acme Office Supplies Inc.",
+      "invoice_number": "INV-2026-0142",
+      "invoice_date": "2026-11-03",
+      "due_date": "2026-12-03",
+      "po_number": "PO-4500",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Copy paper, 10-ream case",
+          "quantity": 12.0,
+          "unit_price": 54.0,
+          "amount": 648.0
+        },
+        {
+          "description": "Toner cartridge, black",
+          "quantity": 6.0,
+          "unit_price": 89.5,
+          "amount": 537.0
+        },
+        {
+          "description": "Desk chair mat",
+          "quantity": 3.0,
+          "unit_price": 45.0,
+          "amount": 135.0
+        }
+      ],
+      "subtotal": 1320.0,
+      "tax_rate_percent": 8.0,
+      "tax": 105.6,
+      "total": 1425.6
+    }
+  },
+  "02_bluewater_october.pdf": {
+    "sha256": "0b564a7f31bdf2535ba67ad1489891a77127e982c9e013a13ad2edfb2c88be72",
+    "received": "2026-11-04",
+    "extracted": {
+      "vendor_name": "Bluewater Facilities Services",
+      "invoice_number": "BWF-2026-10",
+      "invoice_date": "2026-10-31",
+      "due_date": "2026-11-30",
+      "po_number": "PO-4503",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Janitorial services, October 2026",
+          "quantity": 1.0,
+          "unit_price": 2750.0,
+          "amount": 2750.0
+        },
+        {
+          "description": "Exterior window cleaning",
+          "quantity": 1.0,
+          "unit_price": 250.0,
+          "amount": 250.0
+        }
+      ],
+      "subtotal": 3000.0,
+      "tax_rate_percent": 0.0,
+      "tax": 0.0,
+      "total": 3000.0
+    }
+  },
+  "03_summit_parts.pdf": {
+    "sha256": "8e0aaf38734acaf243f46e4ec69bef39fe726b0740d944c9dd36e5692d3cc217",
+    "received": "2026-11-06",
+    "extracted": {
+      "vendor_name": "Summit Industrial Parts Co.",
+      "invoice_number": "SIP-10388",
+      "invoice_date": "2026-11-05",
+      "due_date": "2026-12-20",
+      "po_number": "PO-4502",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Hydraulic hose assembly, 1/2 in",
+          "quantity": 40.0,
+          "unit_price": 38.25,
+          "amount": 1530.0
+        },
+        {
+          "description": "Bearing 6205-2RS",
+          "quantity": 200.0,
+          "unit_price": 6.8,
+          "amount": 1360.0
+        },
+        {
+          "description": "Gear motor, 0.5 HP",
+          "quantity": 4.0,
+          "unit_price": 642.5,
+          "amount": 2570.0
+        }
+      ],
+      "subtotal": 5460.0,
+      "tax_rate_percent": 8.0,
+      "tax": 436.8,
+      "total": 5896.8
+    }
+  },
+  "04_northwind_albany.pdf": {
+    "sha256": "0833f52f780d159ea6f4dc95bc5b9566289ce1548152d686ef9baed8044ba9e8",
+    "received": "2026-11-09",
+    "extracted": {
+      "vendor_name": "Northwind Logistics",
+      "invoice_number": "NW-77790",
+      "invoice_date": "2026-11-08",
+      "due_date": "2026-12-08",
+      "po_number": "PO-4506",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "LTL freight, Rochester to Albany",
+          "quantity": 2.0,
+          "unit_price": 980.0,
+          "amount": 1960.0
+        },
+        {
+          "description": "Fuel surcharge",
+          "quantity": 2.0,
+          "unit_price": 110.0,
+          "amount": 220.0
+        },
+        {
+          "description": "Inside delivery",
+          "quantity": 2.0,
+          "unit_price": 85.0,
+          "amount": 170.0
+        }
+      ],
+      "subtotal": 2350.0,
+      "tax_rate_percent": 0.0,
+      "tax": 0.0,
+      "total": 2350.0
+    }
+  },
+  "05_acme_math_error.pdf": {
+    "sha256": "a9974e809b1a96b3a55e418bb22274c8536d2090ca2bf32ad8c6c1842966a7e5",
+    "received": "2026-11-11",
+    "extracted": {
+      "vendor_name": "Acme Office Supplies Inc.",
+      "invoice_number": "INV-2026-0157",
+      "invoice_date": "2026-11-10",
+      "due_date": "2026-12-10",
+      "po_number": "PO-4500",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Heavy-duty stapler",
+          "quantity": 10.0,
+          "unit_price": 18.75,
+          "amount": 187.5
+        },
+        {
+          "description": "Binder clips, box of 50",
+          "quantity": 20.0,
+          "unit_price": 4.2,
+          "amount": 94.0
+        }
+      ],
+      "subtotal": 281.5,
+      "tax_rate_percent": 8.0,
+      "tax": 22.52,
+      "total": 304.02
+    }
+  },
+  "06_keystone_boxes.pdf": {
+    "sha256": "49eb98e409da5eee920b74f107fc73d0615dc22edc9011df11bad3897313bbd6",
+    "received": "2026-11-12",
+    "extracted": {
+      "vendor_name": "Keystone Packaging LLC",
+      "invoice_number": "KP-55120",
+      "invoice_date": "2026-11-12",
+      "due_date": "2026-12-12",
+      "po_number": "PO-4504",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Corrugated box 18x12x10, bundle of 25",
+          "quantity": 60.0,
+          "unit_price": 32.4,
+          "amount": 1944.0
+        },
+        {
+          "description": "Stretch wrap, 18 in x 1500 ft",
+          "quantity": 24.0,
+          "unit_price": 28.5,
+          "amount": 684.0
+        },
+        {
+          "description": "Packing tape, case of 36",
+          "quantity": 4.0,
+          "unit_price": 61.0,
+          "amount": 244.0
+        }
+      ],
+      "subtotal": 2872.0,
+      "tax_rate_percent": 8.0,
+      "tax": 229.76,
+      "total": 3101.76
+    }
+  },
+  "07_initech_unknown_vendor.pdf": {
+    "sha256": "6af126951b54fa9bb11d5fc9699dc0c291101ab1d54d5f05026be13e8237d06a",
+    "received": "2026-11-14",
+    "extracted": {
+      "vendor_name": "Initech Software LLC",
+      "invoice_number": "88231",
+      "invoice_date": "2026-11-14",
+      "due_date": "2026-12-14",
+      "po_number": null,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Annual license renewal, reporting module",
+          "quantity": 1.0,
+          "unit_price": 720.0,
+          "amount": 720.0
+        }
+      ],
+      "subtotal": 720.0,
+      "tax_rate_percent": 0.0,
+      "tax": 0.0,
+      "total": 720.0
+    }
+  },
+  "08_keystone_near_duplicate.pdf": {
+    "sha256": "1be6737c5eaee80e4ad96ca54f22bb585522bf3ba7df9cfc54fc03f646217a36",
+    "received": "2026-11-17",
+    "extracted": {
+      "vendor_name": "Keystone Packaging LLC",
+      "invoice_number": "KP-55187",
+      "invoice_date": "2026-11-16",
+      "due_date": "2026-12-16",
+      "po_number": "PO-4504",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Corrugated box 18x12x10, bundle of 25",
+          "quantity": 60.0,
+          "unit_price": 32.4,
+          "amount": 1944.0
+        },
+        {
+          "description": "Stretch wrap, 18 in x 1500 ft",
+          "quantity": 24.0,
+          "unit_price": 28.5,
+          "amount": 684.0
+        },
+        {
+          "description": "Packing tape, case of 36",
+          "quantity": 4.0,
+          "unit_price": 61.0,
+          "amount": 244.0
+        }
+      ],
+      "subtotal": 2872.0,
+      "tax_rate_percent": 8.0,
+      "tax": 229.76,
+      "total": 3101.76
+    }
+  },
+  "09_acme_duplicate.pdf": {
+    "sha256": "d236fc8c492b1c98799a3d4ea9c4909f639b56fbb4f4b0dbc74c9fff049a0760",
+    "received": "2026-11-18",
+    "extracted": {
+      "vendor_name": "ACME Office Supplies",
+      "invoice_number": "INV-2026-142",
+      "invoice_date": "2026-11-03",
+      "due_date": "2026-12-03",
+      "po_number": "PO-4500",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Copy paper, 10-ream case",
+          "quantity": 12.0,
+          "unit_price": 54.0,
+          "amount": 648.0
+        },
+        {
+          "description": "Toner cartridge, black",
+          "quantity": 6.0,
+          "unit_price": 89.5,
+          "amount": 537.0
+        },
+        {
+          "description": "Desk chair mat",
+          "quantity": 3.0,
+          "unit_price": 45.0,
+          "amount": 135.0
+        }
+      ],
+      "subtotal": 1320.0,
+      "tax_rate_percent": 8.0,
+      "tax": 105.6,
+      "total": 1425.6
+    }
+  },
+  "10_northwind_po_overrun.pdf": {
+    "sha256": "af6ba96b289d71a6e864ab6cab5a56482753e1c762a2df2d59b58fa1a6799521",
+    "received": "2026-11-19",
+    "extracted": {
+      "vendor_name": "Northwind Logistics",
+      "invoice_number": "NW-77812",
+      "invoice_date": "2026-11-18",
+      "due_date": "2026-12-18",
+      "po_number": "PO-4501",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "LTL freight, Albany to Buffalo",
+          "quantity": 3.0,
+          "unit_price": 1250.0,
+          "amount": 3750.0
+        },
+        {
+          "description": "Fuel surcharge",
+          "quantity": 3.0,
+          "unit_price": 120.0,
+          "amount": 360.0
+        },
+        {
+          "description": "Liftgate delivery",
+          "quantity": 3.0,
+          "unit_price": 75.0,
+          "amount": 225.0
+        }
+      ],
+      "subtotal": 4335.0,
+      "tax_rate_percent": 0.0,
+      "tax": 0.0,
+      "total": 4335.0
+    }
+  },
+  "11_globex_blocked_vendor.pdf": {
+    "sha256": "46b3b1179c13e20bcd327b2e3c2a356ec4d78ef64235edc4e507cf4e62d943d5",
+    "received": "2026-11-21",
+    "extracted": {
+      "vendor_name": "Globex Consulting Group",
+      "invoice_number": "GX-2026-311",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-05",
+      "po_number": null,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Process improvement consulting (hours)",
+          "quantity": 16.0,
+          "unit_price": 175.0,
+          "amount": 2800.0
+        }
+      ],
+      "subtotal": 2800.0,
+      "tax_rate_percent": 8.875,
+      "tax": 248.5,
+      "total": 3048.5
+    }
+  },
+  "12_redline_panel_upgrade.pdf": {
+    "sha256": "dd4f98e4c29d125dcde00431302d208e4229e60c2d9b3137d1490dc1f2549957",
+    "received": "2026-11-25",
+    "extracted": {
+      "vendor_name": "Redline Electrical Contractors",
+      "invoice_number": "RE-2026-0091",
+      "invoice_date": "2026-11-24",
+      "due_date": "2026-12-24",
+      "po_number": "PO-4505",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Electrical panel upgrade, Bay 3 (labor)",
+          "quantity": 1.0,
+          "unit_price": 11400.0,
+          "amount": 11400.0
+        },
+        {
+          "description": "200A panel board and breakers",
+          "quantity": 1.0,
+          "unit_price": 4850.0,
+          "amount": 4850.0
+        },
+        {
+          "description": "Conduit and wire, per job spec",
+          "quantity": 1.0,
+          "unit_price": 1120.0,
+          "amount": 1120.0
+        }
+      ],
+      "subtotal": 17370.0,
+      "tax_rate_percent": 8.0,
+      "tax": 1389.6,
+      "total": 18759.6
+    }
+  },
+  "13_summit_tax_error.pdf": {
+    "sha256": "644f858011d9f0d966524116a80ae9c58c1b2df64feb24fbf31a9fd7358e34ed",
+    "received": "2026-11-27",
+    "extracted": {
+      "vendor_name": "Summit Industrial Parts Co.",
+      "invoice_number": "SIP-10412",
+      "invoice_date": "2026-11-26",
+      "due_date": "2027-01-10",
+      "po_number": "PO-4502",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Conveyor belt, 24 in x 50 ft",
+          "quantity": 2.0,
+          "unit_price": 1180.0,
+          "amount": 2360.0
+        },
+        {
+          "description": "Roller bearing kit",
+          "quantity": 10.0,
+          "unit_price": 48.9,
+          "amount": 489.0
+        }
+      ],
+      "subtotal": 2849.0,
+      "tax_rate_percent": 8.0,
+      "tax": 284.9,
+      "total": 3133.9
+    }
+  },
+  "14_bluewater_november.pdf": {
+    "sha256": "0a3908aaceb156141ed49a17ecaab07bef2f1c9a050dcb47ab5d7c4320d8fa1d",
+    "received": "2026-12-01",
+    "extracted": {
+      "vendor_name": "Bluewater Facilities Services",
+      "invoice_number": "BWF-2026-11",
+      "invoice_date": "2026-11-30",
+      "due_date": "2026-12-30",
+      "po_number": "PO-4503",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Janitorial services, November 2026",
+          "quantity": 1.0,
+          "unit_price": 2750.0,
+          "amount": 2750.0
+        },
+        {
+          "description": "Floor stripping and waxing",
+          "quantity": 1.0,
+          "unit_price": 250.0,
+          "amount": 250.0
+        }
+      ],
+      "subtotal": 3000.0,
+      "tax_rate_percent": 0.0,
+      "tax": 0.0,
+      "total": 3000.0
+    }
+  },
+  "15_summit_missing_po.pdf": {
+    "sha256": "ef7717ee6d33d44f3f76cbddb821482fdd2322cc1949ddb15c46440bbbe5ff18",
+    "received": "2026-12-03",
+    "extracted": {
+      "vendor_name": "Summit Industrial Parts Co.",
+      "invoice_number": "SIP-10455",
+      "invoice_date": "2026-12-02",
+      "due_date": "2027-01-16",
+      "po_number": null,
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Emergency pump repair kit",
+          "quantity": 1.0,
+          "unit_price": 1640.0,
+          "amount": 1640.0
+        }
+      ],
+      "subtotal": 1640.0,
+      "tax_rate_percent": 8.0,
+      "tax": 131.2,
+      "total": 1771.2
+    }
+  },
+  "16_acme_supplies.pdf": {
+    "sha256": "ecc3398ff1697d435f8c8b2377c38ead7c6eef197ede39d1aae57c3dc1e54a17",
+    "received": "2026-12-04",
+    "extracted": {
+      "vendor_name": "Acme Office Supplies Inc.",
+      "invoice_number": "INV-2026-0171",
+      "invoice_date": "2026-12-04",
+      "due_date": "2027-01-03",
+      "po_number": "PO-4500",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Copy paper, 10-ream case",
+          "quantity": 6.0,
+          "unit_price": 54.0,
+          "amount": 324.0
+        },
+        {
+          "description": "Whiteboard markers, 12 pack",
+          "quantity": 10.0,
+          "unit_price": 14.25,
+          "amount": 142.5
+        },
+        {
+          "description": "File folders, box of 100",
+          "quantity": 5.0,
+          "unit_price": 21.9,
+          "amount": 109.5
+        }
+      ],
+      "subtotal": 576.0,
+      "tax_rate_percent": 8.0,
+      "tax": 46.08,
+      "total": 622.08
+    }
+  },
+  "17_redline_lighting.pdf": {
+    "sha256": "48217a5d0738179edc5f19e71e2d14b929aa586ea8e4927a57f20e5a3db82d29",
+    "received": "2026-12-09",
+    "extracted": {
+      "vendor_name": "Redline Electrical Contractors",
+      "invoice_number": "RE-2026-0097",
+      "invoice_date": "2026-12-08",
+      "due_date": "2027-01-07",
+      "po_number": "PO-4505",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "LED high-bay retrofit (labor)",
+          "quantity": 1.0,
+          "unit_price": 2400.0,
+          "amount": 2400.0
+        },
+        {
+          "description": "LED high-bay fixture, 150 W",
+          "quantity": 12.0,
+          "unit_price": 145.0,
+          "amount": 1740.0
+        }
+      ],
+      "subtotal": 4140.0,
+      "tax_rate_percent": 8.0,
+      "tax": 331.2,
+      "total": 4471.2
+    }
+  },
+  "18_northwind_expedite.pdf": {
+    "sha256": "5d813b70d016f997201e846bc77fd19e3bf64ce8af6df911f9b01499a49bb404",
+    "received": "2026-12-11",
+    "extracted": {
+      "vendor_name": "Northwind Logistics",
+      "invoice_number": "NW-77845",
+      "invoice_date": "2026-12-10",
+      "due_date": "2027-01-09",
+      "po_number": "PO-4506",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Expedited freight, Rochester to Albany",
+          "quantity": 1.0,
+          "unit_price": 1640.0,
+          "amount": 1640.0
+        },
+        {
+          "description": "Fuel surcharge",
+          "quantity": 1.0,
+          "unit_price": 95.0,
+          "amount": 95.0
+        },
+        {
+          "description": "Liftgate delivery",
+          "quantity": 1.0,
+          "unit_price": 75.0,
+          "amount": 75.0
+        }
+      ],
+      "subtotal": 1810.0,
+      "tax_rate_percent": 0.0,
+      "tax": 0.0,
+      "total": 1810.0
+    }
+  },
+  "19_keystone_wrong_po.pdf": {
+    "sha256": "958a8116220a47f40102314f8980bdb90305637f10e688e1b48ab6da7dea2b43",
+    "received": "2026-12-14",
+    "extracted": {
+      "vendor_name": "Keystone Packaging LLC",
+      "invoice_number": "KP-55203",
+      "invoice_date": "2026-12-11",
+      "due_date": "2027-01-10",
+      "po_number": "PO-4400",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Foam corner protectors, case",
+          "quantity": 20.0,
+          "unit_price": 18.6,
+          "amount": 372.0
+        },
+        {
+          "description": "Pallet labels, roll of 500",
+          "quantity": 6.0,
+          "unit_price": 24.5,
+          "amount": 147.0
+        }
+      ],
+      "subtotal": 519.0,
+      "tax_rate_percent": 8.0,
+      "tax": 41.52,
+      "total": 560.52
+    }
+  },
+  "20_bluewater_total_error.pdf": {
+    "sha256": "1e5dda1d9121f9ee3be8ae99e594bb78840deccb4b59e24a62b938cf7cf79974",
+    "received": "2026-12-16",
+    "extracted": {
+      "vendor_name": "Bluewater Facilities Services",
+      "invoice_number": "BWF-2026-14",
+      "invoice_date": "2026-12-15",
+      "due_date": "2027-01-14",
+      "po_number": "PO-4503",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Carpet deep cleaning, offices",
+          "quantity": 1.0,
+          "unit_price": 1450.0,
+          "amount": 1450.0
+        },
+        {
+          "description": "Restroom supplies restock",
+          "quantity": 1.0,
+          "unit_price": 385.0,
+          "amount": 385.0
+        }
+      ],
+      "subtotal": 1835.0,
+      "tax_rate_percent": 8.0,
+      "tax": 146.8,
+      "total": 1918.8
+    }
+  }
+}

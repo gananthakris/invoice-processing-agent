@@ -3,3 +3,6 @@
 data/*.db
 **/__pycache__
 .pytest_cache
+frontend/node_modules
+src/invoice_agent/web
+docs/media

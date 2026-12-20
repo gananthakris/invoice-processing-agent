@@ -21,14 +21,20 @@ from .models import Check, Invoice
 
 SEED = Path(os.environ.get("ERP_SEED", Path(__file__).resolve().parents[2] / "data" / "erp_seed.json"))
 
-PO_REQUIRED_ABOVE = Decimal("1000.00")
-
 
 def create_erp_app(seed_path: Path = SEED) -> FastAPI:
     data = json.loads(seed_path.read_text())
     vendors = data["vendors"]
     pos = {po["po_number"].upper(): po for po in data["purchase_orders"]}
     app = FastAPI(title="Mock ERP")
+
+    @app.get("/vendors")
+    def list_vendors() -> list[dict]:
+        return vendors
+
+    @app.get("/purchase-orders")
+    def list_pos() -> list[dict]:
+        return [get_po(n) for n in pos]
 
     @app.get("/vendors/search")
     def search_vendor(name: str) -> dict:
@@ -72,6 +78,12 @@ class ErpClient:
         r.raise_for_status()
         return r.json()
 
+    def vendors(self) -> list[dict]:
+        return self.http.get("/vendors").raise_for_status().json()
+
+    def purchase_orders(self) -> list[dict]:
+        return self.http.get("/purchase-orders").raise_for_status().json()
+
     def lookup_po(self, po_number: str) -> dict | None:
         r = self.http.get(f"/purchase-orders/{po_number}")
         if r.status_code == 404:
@@ -80,7 +92,9 @@ class ErpClient:
         return r.json()
 
 
-def erp_checks(inv: Invoice, erp: ErpClient) -> tuple[list[Check], str | None]:
+def erp_checks(
+    inv: Invoice, erp: ErpClient, po_required_above: Decimal = Decimal("1000")
+) -> tuple[list[Check], str | None]:
     """Vendor master and PO checks. Returns the checks and the matched vendor id."""
     checks: list[Check] = []
     result = erp.lookup_vendor(inv.vendor_name)
@@ -114,15 +128,15 @@ def erp_checks(inv: Invoice, erp: ErpClient) -> tuple[list[Check], str | None]:
         )
 
     if not inv.po_number:
-        needs_po = inv.total > PO_REQUIRED_ABOVE
+        needs_po = inv.total > po_required_above
         checks.append(
             Check(
                 name="purchase_order",
                 passed=not needs_po,
                 detail=(
-                    f"No PO on an invoice of {inv.total}; a PO is required above {PO_REQUIRED_ABOVE}."
+                    f"No PO on an invoice of {inv.total}; a PO is required above {po_required_above}."
                     if needs_po
-                    else f"No PO; not required at or below {PO_REQUIRED_ABOVE}."
+                    else f"No PO; not required at or below {po_required_above}."
                 ),
             )
         )

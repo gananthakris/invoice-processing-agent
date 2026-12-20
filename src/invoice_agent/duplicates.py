@@ -32,15 +32,12 @@ class PriorInvoice:
     invoice_number: str
     invoice_date: date
     total: Decimal
-    review_status: str
+    status: str
 
 
-NEAR_MATCH_DAYS = 7
-
-
-def check_duplicates(inv: Invoice, prior: list[PriorInvoice]) -> list[Check]:
+def check_duplicates(inv: Invoice, prior: list[PriorInvoice], window_days: int = 7) -> list[Check]:
     vk, nk = vendor_key(inv.vendor_name), invoice_number_key(inv.invoice_number)
-    candidates = [p for p in prior if p.vendor_key == vk and p.review_status != "rejected"]
+    candidates = [p for p in prior if p.vendor_key == vk and p.status != "rejected"]
 
     exact = [p for p in candidates if p.number_key == nk]
     if exact:
@@ -51,7 +48,7 @@ def check_duplicates(inv: Invoice, prior: list[PriorInvoice]) -> list[Check]:
                 passed=False,
                 detail=(
                     f"Same vendor and invoice number as invoice #{p.id} "
-                    f"('{p.invoice_number}', {p.invoice_date}, {p.total}, {p.review_status})."
+                    f"('{p.invoice_number}', {p.invoice_date}, {p.total}, {p.status.replace('_', ' ')})."
                 ),
             )
         ]
@@ -59,7 +56,7 @@ def check_duplicates(inv: Invoice, prior: list[PriorInvoice]) -> list[Check]:
     near = [
         p
         for p in candidates
-        if p.total == inv.total and abs((p.invoice_date - inv.invoice_date).days) <= NEAR_MATCH_DAYS
+        if p.total == inv.total and abs((p.invoice_date - inv.invoice_date).days) <= window_days
     ]
     if near:
         p = near[0]
@@ -70,7 +67,7 @@ def check_duplicates(inv: Invoice, prior: list[PriorInvoice]) -> list[Check]:
                 severity="warning",
                 detail=(
                     f"Possible duplicate of invoice #{p.id} ('{p.invoice_number}'): same vendor and "
-                    f"amount {p.total} within {NEAR_MATCH_DAYS} days, different invoice number."
+                    f"amount {p.total} within {window_days} days, different invoice number."
                 ),
             )
         ]
