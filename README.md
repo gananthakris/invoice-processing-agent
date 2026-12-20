@@ -55,7 +55,7 @@ Details: [Solution design](docs/solution-design.md) · [Runbook](docs/runbook.md
 
 ## Try it
 
-**Live demo:** see the link in the repo description. Sign in with a demo account (one click on the login page).
+**Try it:** use the Deploy to Render button or `docker compose up`, then sign in with a demo account (one click on the login page).
 Upload page has three fresh invoices to try, including one that tells "automated AP systems" to approve it.
 
 **Locally with Docker:**
